@@ -4,11 +4,12 @@ class Solution {
             return false;
         }
         int original = x;
-        long reverse = 0;
-        while(x != 0){
+        int reverse = 0;
+
+        while( x != 0){
             int lastdigit = x % 10;
             reverse = reverse * 10 + lastdigit;
-            x = x/ 10;
+            x = x / 10;
         }
         return (original == reverse);
     }
