@@ -17,7 +17,6 @@ public:
             fast = fast->next->next;
 
             if(slow == fast){
-
                 slow = head;
 
                 while(slow != fast){
