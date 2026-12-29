@@ -2,22 +2,23 @@ class Solution {
 public:
     int totalFruit(vector<int>& fruits) {
         int n = fruits.size();
-        int l =0;
+        int l = 0;
         int maxLen = 0;
-        unordered_map<int,int>mpp;
 
-        for(int r=0;r<n;r++){
-            mpp[fruits[r]]++;
-            
-            while(mpp.size() > 2){
-                mpp[fruits[l]]--;
+        unordered_map<int, int> mp;
 
-                if(mpp[fruits[l]] == 0){
-                    mpp.erase(fruits[l]);
+        for (int r = 0; r < n; r++) {
+            mp[fruits[r]]++;
+
+            while (mp.size() > 2) {
+                mp[fruits[l]]--;
+
+                if (mp[fruits[l]] == 0) {
+                    mp.erase(fruits[l]);
                 }
                 l++;
             }
-            maxLen = max(maxLen,r-l+1);
+            maxLen = max(maxLen, r - l + 1);
         }
         return maxLen;
     }
