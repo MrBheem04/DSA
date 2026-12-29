@@ -1,28 +1,31 @@
 class Solution {
-	public:
-	int longestKSubstr(string &s, int k) {
-		// code here
-		if (k == 0 || s.empty())return 0;
-		int n = s.length();
-		int maxLen = -1;
-		int left = 0;
-		unordered_map<char, int>freq;
-		
-		for (int right = 0; right<n; right++) {
-			freq[s[right]]++;
-			
-			while (freq.size() > k) {
-				freq[s[left]]--;
-				
-				if (freq[s[left]] == 0) {
-					freq.erase(s[left]);
-				}
-				left++;
-			}
-			if (freq.size() == k) {
-				maxLen = max(maxLen, right - left + 1);
-			}
-		}
-		return maxLen;
-	}
+  public:
+    int longestKSubstr(string &s, int k) {
+      // code here
+      if (k == 0 || s.empty())
+        return 0;
+        
+      int n = s.size();
+      int l = 0;
+      int maxLen = -1;
+
+      unordered_map<char, int> mp;
+
+      for (int r = 0; r < n; r++) {
+        mp[s[r]]++;
+
+        while (mp.size() > k) {
+          mp[s[l]]--;
+
+          if (mp[s[l]] == 0) {
+            mp.erase(s[l]);
+          }
+          l++;
+        }
+        if (mp.size() == k) {
+          maxLen = max(maxLen, r - l + 1);
+        }
+      }
+      return maxLen;
+    }
 };
